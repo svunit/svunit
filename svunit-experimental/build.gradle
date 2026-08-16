@@ -7,7 +7,10 @@ group 'org.svunit'
 sourceSets {
     main {
         sv {
+            srcDirs '../svunit_base'
             srcDirs '../src/experimental/sv'
+            exclude '**/uvm-mock'
+            exclude '**/util'
         }
     }
 }
