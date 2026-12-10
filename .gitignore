@@ -5,6 +5,7 @@
 # DVT
 .dvt/build.config.xml
 .dvt/*.ls
+.dvt/.build_config_dict/
 
 # Emacs
 *~
@@ -45,3 +46,7 @@ xsim.dir/
 xvlog.pb
 xelab.pb
 xsim*.jou
+
+# Gradle
+.gradle
+**/build/

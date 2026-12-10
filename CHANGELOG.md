@@ -8,11 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add support for running through Gradle (via `gradle-hdvl` plugins) ([#383](https://github.com/svunit/svunit/pull/383), [#384](https://github.com/svunit/svunit/pull/384))
+
+
+## [3.38.1] - 2026-03-22
+
 ### Fixed
 - Fix compile performance in Xcelium (and probably other tools) when running with UVM
 - Fixed experimental code to work after internal refactoring of test execution classes
 - Fix experimental code to avoid clash with included files
-- Fixed not being able to source the `Setup.*` scripts from any location
+- Fix misleading error message from `runSVUnit` when unknown simulator specified via `--sim` option ([#153](https://github.com/svunit/svunit/issues/153))
+- Fix `create_unit_test.pl -help` printing error and usage twice instead of exiting cleanly ([#326](https://github.com/svunit/svunit/issues/326))
+- Fix invalid JUnit XML when failure messages contain XML special characters (see pull request [#364](https://github.com/svunit/svunit/issues/239))
+- Fixed not being able to source the `Setup.*` scripts from any location ([#348](https://github.com/svunit/svunit/issues/348))
 
 
 ## [3.37.1] - 2024-11-08
@@ -406,7 +416,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * ?
 
 
-[Unreleased]: https://github.com/svunit/svunit/compare/v3.38.0...HEAD
+[Unreleased]: https://github.com/svunit/svunit/compare/v3.38.1...HEAD
+[3.38.1]: https://github.com/svunit/svunit/compare/v3.38.0...v3.38.1
 [3.37.1]: https://github.com/svunit/svunit/compare/v3.37.0...v3.37.1
 [3.38.0]: https://github.com/svunit/svunit/compare/v3.37.0...v3.38.0
 [3.37.0]: https://github.com/svunit/svunit/compare/v3.36.1...v3.37.0
