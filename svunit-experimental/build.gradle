@@ -11,6 +11,10 @@ sourceSets {
             srcDirs '../src/experimental/sv'
             exclude '**/uvm-mock'
             exclude '**/util'
+            order {
+                first '**/junit_xml.sv'
+                last '**/svunit.sv'
+            }
         }
     }
 }
