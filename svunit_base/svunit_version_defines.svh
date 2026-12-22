@@ -1,6 +1,6 @@
 //###########################################################################
 //
-//  Copyright 2023 The SVUnit Authors.
+//  Copyright 2023-2026 The SVUnit Authors.
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -17,4 +17,4 @@
 //###########################################################################
 
 
-`define SVUNIT_VERSION Unreleased
+`define SVUNIT_VERSION 3.39.0
