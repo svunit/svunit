@@ -6,6 +6,9 @@ include the current year, preserving the original start year and attribution.
 Within each changelog release, including Unreleased, order sections as: Added,
 Changed, Deprecated, Removed, Fixed, Security.
 
+For issue and pull request references in changelog entries, use a single
+parenthesized, comma-separated list, for example `(#383, #384)`.
+
 Commit changelog updates separately from other changes.
 
 Enclose code identifiers in commit messages in backticks.
