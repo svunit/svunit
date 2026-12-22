@@ -8,5 +8,7 @@ Changed, Deprecated, Removed, Fixed, Security.
 
 Commit changelog updates separately from other changes.
 
+Enclose code identifiers in commit messages in backticks.
+
 For commits updating agent instructions, start the message with
 `Instruct agents to` and describe the instruction.
