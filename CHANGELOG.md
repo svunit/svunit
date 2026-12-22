@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Make assertion failure locations easier to navigate ([#205])
-- Add support for the Xezim simulator ([#389])
+- Add support for the [Xezim simulator][Xezim] ([#389])
 - Add support for running through Gradle (via `gradle-hdvl` plugins) ([#383], [#384])
 
 
@@ -48,7 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [3.37.0] - 2023-09-18
 
 ### Added
-- Add support for Verilator
+- Add support for [Verilator][Verilator]
 - Add `--enable-experimental` option for `runSVUnit` which activates incubating features.
   Currently, this includes a more streamlined way of defining tests.
 
@@ -416,6 +416,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * ?
 
+
+[Xezim]: https://github.com/aionhw/xezim
+[Verilator]: https://github.com/verilator/verilator
 
 [#205]: https://github.com/svunit/svunit/issues/205
 [#389]: https://github.com/svunit/svunit/issues/389
