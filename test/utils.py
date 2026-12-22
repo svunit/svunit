@@ -56,6 +56,11 @@ def all_available_simulators():
     return pytest.mark.parametrize("simulator", simulators)
 
 
+def skip_if_xezim_uvm_unconfigured():
+    if not os.environ.get('XEZIM_UVM_DIR'):
+        pytest.skip('xezim UVM tests require XEZIM_UVM_DIR')
+
+
 def clean_paths(rm_paths):
     for rm_path in rm_paths:
         for p in pathlib.Path('.').glob(rm_path):
