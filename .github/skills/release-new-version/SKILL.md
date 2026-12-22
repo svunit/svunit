@@ -93,6 +93,11 @@ gh pr view release-version-<NEW_VERSION> --json state,mergeCommit
 
 If required checks or reviews block the merge, wait for them and retry; do not bypass branch protection. Do not continue until the PR is fully merged and its merge commit is on `main`. Record the merge commit SHA for the tag.
 
+Verify `mergeable`, `mergeStateStatus`, and `reviewDecision` before merging.
+Do not use administrator privileges to bypass branch protection. If repository
+settings disable auto-merge and required checks or review remain unresolved,
+stop and obtain the required approval or wait for the checks; do not continue.
+
 ## Phase 3 — Create annotated tag (local)
 
 > Note: this repository requires an *annotated* tag. Create and push it before publishing the release.
@@ -107,16 +112,16 @@ git merge-base --is-ancestor <MERGE_COMMIT_SHA> main
 
 Tag the recorded merge commit, even if `main` has advanced since the merge.
 
-2. Create an annotated tag and push it:
+2. Create an annotated tag with a `Version v<NEW_VERSION>` message and push it:
 
 ```bash
-git tag -a v<NEW_VERSION> -m "Release v<NEW_VERSION>" <MERGE_COMMIT_SHA>
+git tag -a v<NEW_VERSION> -m "Version v<NEW_VERSION>" <MERGE_COMMIT_SHA>
 git push origin v<NEW_VERSION>
 ```
 
 ## Phase 4 — Create the GitHub release
 
-Save the content of the `## [<NEW_VERSION>]` section of `CHANGELOG.md` (excluding the heading) to a release notes file, and verify it contains the intended notes. Publish using the existing annotated tag:
+Save the content of the `## [<NEW_VERSION>]` section of `CHANGELOG.md` (excluding the heading) to a release notes file, and verify it contains the intended notes. Preserve named Markdown links and add their link definitions below the release notes content if they are used. GitHub issue and pull request references such as `(#205)` and `(#383, #384)` do not need explicit link definitions. Publish using the existing annotated tag:
 
 ```bash
 gh release create v<NEW_VERSION> --verify-tag \
