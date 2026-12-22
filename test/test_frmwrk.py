@@ -10,7 +10,7 @@ from utils import *
 # Need a possibility to remove tools from PATH, otherwise we can't test
 def get_path_without_sims():
     paths = os.environ['PATH'].split(os.path.pathsep)
-    for sim_name in ['xrun', 'dsim', 'vsim', "qrun", "verilator", 'xsim']:
+    for sim_name in ['xrun', 'dsim', 'vsim', "qrun", "verilator", 'xsim', 'xezim']:
         sim = shutil.which(sim_name)
         if sim:
             paths = list(filter(lambda p: pathlib.Path(p) != pathlib.Path(sim).parent, paths))
@@ -434,7 +434,7 @@ def test_create_unit_test_help(tmpdir):
         assert 'ERROR' not in result.stdout
 
 
-@pytest.mark.parametrize("sim", ["xrun", "irun", "vsim", "vcs", "qrun", "verilator", "xsim"])
+@pytest.mark.parametrize("sim", ["xrun", "irun", "vsim", "vcs", "qrun", "verilator", "xsim", "xezim"])
 def test_called_without_simulator__extract_sim_if_on_path(sim, tmpdir, monkeypatch):
     with tmpdir.as_cwd():
         fake_tool(sim)
@@ -730,3 +730,34 @@ def test_verilator_can_take_elab_args(tmpdir, monkeypatch):
         subprocess.check_call(['runSVUnit', '-e_arg', 'some-arg'])
 
         assert 'some-arg' in pathlib.Path('fake_verilator.log').read_text()
+
+
+def test_xezim_receives_svunit_arguments(tmpdir, monkeypatch):
+    with tmpdir.as_cwd():
+        fake_tool('xezim', log_name_is_tool_name=True)
+
+        monkeypatch.setenv('PATH', get_path_without_sims())
+        monkeypatch.setenv('PATH', '.', prepend=os.pathsep)
+
+        pathlib.Path('dummy_unit_test.sv').write_text('dummy')
+        pathlib.Path('extra.f').write_text('extra.sv\n')
+        subprocess.check_call([
+            'runSVUnit', '--sim', 'xezim', '--uvm', '--define', 'SOME_MACRO',
+            '--filelist', 'extra.f', '--c_arg', 'compile-arg',
+            '--e_arg', 'elab-arg', '--r_arg', 'runtime-arg',
+            '--filter', 'dummy_ut.some_test', '--list-tests',
+        ])
+
+        args = pathlib.Path('fake_xezim.log').read_text()
+        assert '-s\ntestrunner' in args
+        assert '-uvm' in args
+        assert '+define+RUN_SVUNIT_WITH_UVM' in args
+        assert '+define+SOME_MACRO' in args
+        assert '-f\n.svunit.f' in args
+        assert 'extra.f' in args
+        assert 'compile-arg' in args
+        assert 'elab-arg' in args
+        assert 'runtime-arg' in args
+        assert '+SVUNIT_FILTER=dummy_ut.some_test' in args
+        assert '+SVUNIT_LIST_TESTS' in args
+        assert '-l\nrun.log' in args

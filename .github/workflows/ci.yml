@@ -4,6 +4,7 @@ on: [push, pull_request]
 
 env:
   VERILATOR_VERSION: v5.024
+  XEZIM_VERSION: 0.11.8
 
 jobs:
   build:
@@ -55,6 +56,15 @@ jobs:
 
       - name: Add Verilator to $PATH
         run: echo "/opt/verilator/bin" >> $GITHUB_PATH
+
+      - name: Install Xezim
+        run: |
+          cd "$RUNNER_TEMP"
+          archive="xezim-manylinux_2_34_x86_64-${XEZIM_VERSION}.tar.gz"
+          curl -fsSLO "https://github.com/EDAPack/xezim-bin/releases/download/v${XEZIM_VERSION}/${archive}"
+          echo "250cbb65ed22bb3f456d45cec7d9b6ea40f1f5985a984770d93ee10af8a82100  ${archive}" | sha256sum -c -
+          tar -xzf "$archive"
+          echo "$RUNNER_TEMP/xezim/bin" >> "$GITHUB_PATH"
 
       - name: Set up Python
         uses: actions/setup-python@v2

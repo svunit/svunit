@@ -47,11 +47,18 @@ def all_available_simulators():
         simulators.append('verilator')
     if shutil.which('xsim'):
         simulators.append('xsim')
+    if shutil.which('xezim'):
+        simulators.append('xezim')
 
     if not simulators:
-        warnings.warn('None of irun, modelsim, vcs, dsim, qrun, verilator or xsim are in your path. You need at least 1 simulator to regress svunit-code!')
+        warnings.warn('None of irun, modelsim, vcs, dsim, qrun, verilator, xsim or xezim are in your path. You need at least 1 simulator to regress svunit-code!')
 
     return pytest.mark.parametrize("simulator", simulators)
+
+
+def skip_if_xezim_uvm_unconfigured():
+    if not os.environ.get('XEZIM_UVM_DIR'):
+        pytest.skip('xezim UVM tests require XEZIM_UVM_DIR')
 
 
 def clean_paths(rm_paths):

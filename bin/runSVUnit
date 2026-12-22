@@ -61,7 +61,7 @@ my $help;
 sub usage () {
   print "Usage:  runSVUnit [-s|--sim <simulator> -l|--log <log> -d|--define <macro> -f|--filelist <file> -U|-uvm -m|-mixedsim <vhdlfile>\n";
   print "                  -r|--r_arg <option> -c|--c_arg <option> -e|--e_arg <option> -o|--out <dir> -t|--test <test> --filter <filter>]\n";
-  print "  -s|--sim <simulator>     : simulator is either of questa, modelsim, riviera, ius, xcelium, vcs, dsim, verilator, xsim\n";
+  print "  -s|--sim <simulator>     : simulator is either of questa, modelsim, riviera, ius, xcelium, vcs, dsim, verilator, xsim, xezim\n";
   print "  -l|--log <log>           : simulation log file (default: run.log)\n";
   print "  -d|--define <macro>      : appended to the command line as +define+<macro>\n";
   print "  -f|--filelist <file>     : some verilog file list\n";
@@ -136,13 +136,18 @@ if ($simulator eq "verilator" && defined $vhdlfile) {
     exit CMDLINE_USAGE_ERROR
 }
 
+if ($simulator eq "xezim" && defined $vhdlfile) {
+    print("Argument error: cannot run xezim with VHDL\n");
+    exit CMDLINE_USAGE_ERROR
+}
+
 clean();
 
 my $user_specified_simulator = $simulator;
 
 # Extract simulator from PATH if nothing passed as argument
 if ($simulator eq "") {
-  my @sims = qw(xrun irun qrun vsim vcs dsim verilator xsim);
+  my @sims = qw(xrun irun qrun vsim vcs dsim verilator xsim xezim);
   foreach my $sim (@sims) {
     if (system("which $sim > /dev/null 2>&1") == 0) {
       $simulator = $sim;
@@ -160,7 +165,7 @@ $simulator =~ s/questa/modelsim/;
 $simulator =~ s/ius/irun/;
 $simulator =~ s/xcelium/xrun/;
 
-if (not grep { $_ eq $simulator } qw(xrun irun modelsim riviera vcs dsim qrun verilator xsim)) {
+if (not grep { $_ eq $simulator } qw(xrun irun modelsim riviera vcs dsim qrun verilator xsim xezim)) {
   if ($user_specified_simulator ne "") {
     print("Unknown simulator '$user_specified_simulator' specified via '--sim'\n");
   } else {
@@ -185,6 +190,8 @@ if ($simulator eq "modelsim" or $simulator eq "riviera") {
 } elsif ($simulator eq "xsim") {
   $cmd .= "xvhdl -f $vhdlfile && " if $vhdlfile;
   $cmd .= "xvlog --sv --log $vlogfile ";
+} elsif ($simulator eq "xezim") {
+  $cmd .= "xezim -s testrunner ";
 } else {
   $cmd .= "$simulator -l $logfile ";
   $cmd .= "-f $vhdlfile " if $vhdlfile;
@@ -196,6 +203,7 @@ if (defined $uvm) {
   $cmd .= " -ntb_opts uvm" if $simulator eq "vcs";
   $cmd .= ' +incdir+$UVM_HOME/src $UVM_HOME/src/uvm.sv -sv_lib $UVM_HOME/src/dpi/libuvm_dpi.so' if $simulator eq "dsim";
   $cmd .= " --lib uvm" if $simulator eq "xsim";
+  $cmd .= " -uvm" if $simulator eq "xezim";
   push @defines, "RUN_SVUNIT_WITH_UVM";
 }
 
@@ -234,6 +242,8 @@ if ($simulator eq "modelsim" or $simulator eq "riviera") {
   $cmd .= qq! && obj_dir/Vtestrunner $verilator_simargs 2>&1 | tee $logfile !;
 } elsif ($simulator eq "xsim") {
   $cmd .= qq! @compileargs && xelab testrunner @elabargs && xsim @simargs --R --log $logfile testrunner!;
+} elsif ($simulator eq "xezim") {
+  $cmd .= qq! @compileargs @elabargs @simargs -l $logfile!;
 } else {
   $cmd .= " @compileargs @elabargs @simargs -top testrunner";
 }
