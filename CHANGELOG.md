@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased]
+
+
 ## [3.39.0] - 2026-12-22
 
 ### Added
@@ -436,6 +439,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#207]: https://github.com/svunit/svunit/issues/207
 [#364]: https://github.com/svunit/svunit/pull/364
 
+[Unreleased]: https://github.com/svunit/svunit/compare/v3.39.0...HEAD
 [3.39.0]: https://github.com/svunit/svunit/compare/v3.38.1...v3.39.0
 [3.38.1]: https://github.com/svunit/svunit/compare/v3.38.0...v3.38.1
 [3.37.1]: https://github.com/svunit/svunit/compare/v3.37.0...v3.37.1
