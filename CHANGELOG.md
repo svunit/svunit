@@ -10,9 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Make assertion failure locations easier to navigate ([#205](https://github.com/svunit/svunit/issues/205))
-- Add support for the Xezim simulator ([#389](https://github.com/svunit/svunit/issues/389))
-- Add support for running through Gradle (via `gradle-hdvl` plugins) ([#383](https://github.com/svunit/svunit/pull/383), [#384](https://github.com/svunit/svunit/pull/384))
+- Make assertion failure locations easier to navigate ([#205])
+- Add support for the [Xezim simulator][Xezim] ([#389])
+- Add support for running through [Gradle] (via [gradle-hdvl plugins][gradle-hdvl]) ([#383], [#384])
 
 
 ## [3.38.1] - 2026-03-22
@@ -21,9 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix compile performance in Xcelium (and probably other tools) when running with UVM
 - Fixed experimental code to work after internal refactoring of test execution classes
 - Fix experimental code to avoid clash with included files
-- Fix misleading error message from `runSVUnit` when unknown simulator specified via `--sim` option ([#153](https://github.com/svunit/svunit/issues/153))
-- Fix `create_unit_test.pl -help` printing error and usage twice instead of exiting cleanly ([#326](https://github.com/svunit/svunit/issues/326))
-- Fix invalid JUnit XML when failure messages contain XML special characters (see pull request [#364](https://github.com/svunit/svunit/issues/239))
+- Fix misleading error message from `runSVUnit` when unknown simulator specified via `--sim` option ([#153])
+- Fix `create_unit_test.pl -help` printing error and usage twice instead of exiting cleanly ([#326])
+- Fix invalid JUnit XML when failure messages contain XML special characters (see pull request [#364])
 
 
 ## [3.37.1] - 2024-11-08
@@ -42,13 +42,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Fix warning in VCS when using `SVUNIT_CLK_GEN
-- Stop printing "RUNNING" messages for test cases where all tests are filtered out ([#207](https://github.com/svunit/svunit/issues/207))
+- Stop printing "RUNNING" messages for test cases where all tests are filtered out ([#207])
 
 
 ## [3.37.0] - 2023-09-18
 
 ### Added
-- Add support for Verilator
+- Add support for [Verilator][Verilator]
 - Add `--enable-experimental` option for `runSVUnit` which activates incubating features.
   Currently, this includes a more streamlined way of defining tests.
 
@@ -416,6 +416,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * ?
 
+
+[Xezim]: https://github.com/aionhw/xezim
+[Verilator]: https://github.com/verilator/verilator
+[Gradle]: https://gradle.org/
+[gradle-hdvl]: https://github.com/tudortimi/gradle-hdvl
+
+[#205]: https://github.com/svunit/svunit/issues/205
+[#389]: https://github.com/svunit/svunit/issues/389
+[#383]: https://github.com/svunit/svunit/pull/383
+[#384]: https://github.com/svunit/svunit/pull/384
+[#153]: https://github.com/svunit/svunit/issues/153
+[#326]: https://github.com/svunit/svunit/issues/326
+[#207]: https://github.com/svunit/svunit/issues/207
+[#364]: https://github.com/svunit/svunit/pull/364
 
 [Unreleased]: https://github.com/svunit/svunit/compare/v3.38.1...HEAD
 [3.38.1]: https://github.com/svunit/svunit/compare/v3.38.0...v3.38.1
