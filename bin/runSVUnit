@@ -243,7 +243,7 @@ if ($simulator eq "modelsim" or $simulator eq "riviera") {
 } elsif ($simulator eq "xsim") {
   $cmd .= qq! @compileargs && xelab testrunner @elabargs && xsim @simargs --R --log $logfile testrunner!;
 } elsif ($simulator eq "xezim") {
-  $cmd .= qq! @compileargs @elabargs @simargs -l $logfile!;
+  $cmd .= qq! @compileargs @elabargs @simargs --tee $logfile!;
 } else {
   $cmd .= " @compileargs @elabargs @simargs -top testrunner";
 }
