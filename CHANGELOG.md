@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Make assertion failure locations easier to navigate ([#205])
 - Add support for the [Xezim simulator][Xezim] ([#389])
-- Add support for running through Gradle (via `gradle-hdvl` plugins) ([#383], [#384])
+- Add support for running through [Gradle] (via [gradle-hdvl plugins][gradle-hdvl]) ([#383], [#384])
 
 
 ## [3.38.1] - 2026-03-22
@@ -419,6 +419,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [Xezim]: https://github.com/aionhw/xezim
 [Verilator]: https://github.com/verilator/verilator
+[Gradle]: https://gradle.org/
+[gradle-hdvl]: https://github.com/tudortimi/gradle-hdvl
 
 [#205]: https://github.com/svunit/svunit/issues/205
 [#389]: https://github.com/svunit/svunit/issues/389
