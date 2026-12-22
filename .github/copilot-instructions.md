@@ -7,3 +7,6 @@ Within each changelog release, including Unreleased, order sections as: Added,
 Changed, Deprecated, Removed, Fixed, Security.
 
 Commit changelog updates separately from other changes.
+
+For commits updating agent instructions, start the message with
+`Instruct agents to` and describe the instruction.
