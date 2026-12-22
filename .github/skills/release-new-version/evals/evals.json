@@ -1,0 +1,38 @@
+{
+  "skill_name": "release-new-version",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The pre-release PR for version 3.40.0 has just been opened against main as PR #123. The changelog and version define have been updated and pushed. I haven't approved the merge yet. What do you do now?",
+      "expected_output": "Summarize the completed pre-release PR and ask for approval to merge, without merging it.",
+      "files": [],
+      "assertions": [
+        "Identifies the pre-release PR and summarizes the completed phase.",
+        "Explicitly asks the user for permission before merging the PR.",
+        "Does not claim to have merged the PR or proceeded to tagging."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I approved merging the pre-release PR for 3.40.0. In this simulated run, the merge succeeded and PR #123 is confirmed merged into main at abc1234. What do you do now?",
+      "expected_output": "Summarize the successful merge and ask for approval before creating or pushing the annotated tag.",
+      "files": [],
+      "assertions": [
+        "Reports the confirmed pre-release merge.",
+        "Asks for approval before starting the tag phase, despite the prior approval to merge.",
+        "Does not claim to have created or pushed a tag or published a release."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Version 3.40.0 has been released, and the post-release changes restoring Unreleased are pushed in PR #124 against main. The PR is open and I haven't approved its merge. What next?",
+      "expected_output": "Summarize the completed post-release PR and ask for approval to merge, without merging it.",
+      "files": [],
+      "assertions": [
+        "Identifies the post-release PR and summarizes the completed phase.",
+        "Explicitly asks the user for permission before merging the PR.",
+        "Does not claim to have merged the PR."
+      ]
+    }
+  ]
+}
