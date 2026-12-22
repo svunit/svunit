@@ -1,6 +1,9 @@
 import fileinput
 import subprocess
 import pathlib
+import shutil
+
+import pytest
 
 from utils import *
 
@@ -76,6 +79,20 @@ def test_sim_3(datafiles, simulator):
         expect_string(br'INFO:  \[0\]\[dut_ut\]: fail_if_equal_works_with_expression_with_side_effects::FAILED', 'run.log')
         expect_string(br'INFO:  \[0\]\[dut_ut\]: fail_unless_equal_works_with_expression_with_side_effects::PASSED', 'run.log')
         expect_string(br'INFO:  \[0\]\[testrunner\]: FAILED', 'run.log')
+
+
+@pytest.mark.skipif(not shutil.which('xezim'), reason='xezim is not available')
+@all_files_in_dir('sim_3')
+def test_xezim_output_goes_to_console_and_log(datafiles):
+    with datafiles.as_cwd():
+        result = subprocess.run(
+            ['runSVUnit', '-s', 'xezim', '--log', 'other.log'],
+            check=True, capture_output=True, text=True,
+        )
+
+        message = 'first_test::PASSED'
+        assert message in result.stdout
+        assert message in pathlib.Path('other.log').read_text()
 
 
 @all_files_in_dir('sim_4')
