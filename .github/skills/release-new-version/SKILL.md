@@ -74,7 +74,7 @@ git push -u origin release-version-<NEW_VERSION>
 Prepare a PR body from the repository's pull request template, preserving its headings and checklist and recording applicable validation results. Then create the PR:
 
 ```bash
-gh pr create --base master --head release-version-<NEW_VERSION> \
+gh pr create --base main --head release-version-<NEW_VERSION> \
   --title "Release version <NEW_VERSION>" --body-file <PR_BODY_FILE>
 ```
 
@@ -87,21 +87,21 @@ gh pr merge release-version-<NEW_VERSION> --merge
 gh pr view release-version-<NEW_VERSION> --json state,mergeCommit
 ```
 
-If required checks or reviews block the merge, wait for them and retry; do not bypass branch protection. Do not continue until the PR is fully merged and its merge commit is on `master`. Record the merge commit SHA for the tag.
+If required checks or reviews block the merge, wait for them and retry; do not bypass branch protection. Do not continue until the PR is fully merged and its merge commit is on `main`. Record the merge commit SHA for the tag.
 
 ## Phase 3 — Create annotated tag (local)
 
 > Note: this repository requires an *annotated* tag. Create and push it before publishing the release.
 
-1. Update local `master` and verify that it contains the PR's merge commit:
+1. Update local `main` and verify that it contains the PR's merge commit:
 
 ```bash
-git checkout master
-git pull --ff-only origin master
-git merge-base --is-ancestor <MERGE_COMMIT_SHA> master
+git checkout main
+git pull --ff-only origin main
+git merge-base --is-ancestor <MERGE_COMMIT_SHA> main
 ```
 
-Tag the recorded merge commit, even if `master` has advanced since the merge.
+Tag the recorded merge commit, even if `main` has advanced since the merge.
 
 2. Create an annotated tag and push it:
 
@@ -126,7 +126,7 @@ gh release create v<NEW_VERSION> --verify-tag \
 ### 5.1 Create the post-release branch
 
 ```bash
-git checkout master
+git checkout main
 git pull
 git checkout -b continue-development-after-releasing-version-<NEW_VERSION>
 ```
@@ -173,7 +173,7 @@ git push -u origin continue-development-after-releasing-version-<NEW_VERSION>
 Prepare a PR body from the repository's pull request template, preserving its headings and checklist and recording applicable validation results. Then create the PR:
 
 ```bash
-gh pr create --base master --head continue-development-after-releasing-version-<NEW_VERSION> \
+gh pr create --base main --head continue-development-after-releasing-version-<NEW_VERSION> \
   --title "Continue development after releasing version <NEW_VERSION>" --body-file <PR_BODY_FILE>
 ```
 
