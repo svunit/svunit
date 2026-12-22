@@ -13,3 +13,4 @@
 - [ ] Verilator
 - [ ] Vivado
 - [ ] Xcelium
+- [ ] Xezim
