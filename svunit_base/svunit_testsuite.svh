@@ -1,6 +1,6 @@
 //###########################################################################
 //
-//  Copyright 2011-2023 The SVUnit Authors.
+//  Copyright 2011-2026 The SVUnit Authors.
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -36,7 +36,36 @@ class svunit_testsuite extends svunit_base;
   extern function void add_testcase(svunit_testcase svunit);
   extern task run();
 
-  extern function void report();
+  /*
+    Method: report
+    This task reports the results for the unit tests
+  */
+  function void report();
+    int     pass_cnt;
+    string  success_str;
+
+    if ($test$plusargs("SVUNIT_LIST_TESTS"))
+      return;
+
+    foreach(list_of_testcases[i])
+      list_of_testcases[i].report();
+
+    pass_cnt = get_num_passing_testcases();
+
+    if (pass_cnt == list_of_testcases.size()) begin
+      success_str = "PASSED";
+      success = PASS;
+    end else begin
+      success_str = "FAILED";
+      success = FAIL;
+    end
+
+    `LF;
+    `INFO($sformatf("%0s (%0d of %0d testcases passing)",
+      success_str,
+      pass_cnt,
+      list_of_testcases.size()));
+  endfunction
 
 
   local function int unsigned get_num_passing_testcases();
@@ -96,35 +125,3 @@ task svunit_testsuite::run();
 
   `INFO("RUNNING");
 endtask
-
-
-/*
-  Method: report
-  This task reports the results for the unit tests
-*/
-function void svunit_testsuite::report();
-  int     pass_cnt;
-  string  success_str;
-
-  if ($test$plusargs("SVUNIT_LIST_TESTS"))
-    return;
-
-  foreach(list_of_testcases[i])
-    list_of_testcases[i].report();
-
-  pass_cnt = get_num_passing_testcases();
-
-  if (pass_cnt == list_of_testcases.size()) begin
-    success_str = "PASSED";
-    success = PASS;
-  end else begin
-    success_str = "FAILED";
-    success = FAIL;
-  end
-
-  `LF;
-  `INFO($sformatf("%0s (%0d of %0d testcases passing)",
-    success_str,
-    pass_cnt,
-    list_of_testcases.size()));
-endfunction

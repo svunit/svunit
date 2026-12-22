@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add support for the [Xezim simulator][Xezim] ([#389])
 - Add support for running through [Gradle] (via [gradle-hdvl plugins][gradle-hdvl]) ([#383], [#384])
 
+### Fixed
+
+- Work around a Verilator bug that causes a `foreach` compilation error ([#381]).
+
 
 ## [3.38.1] - 2026-03-22
 
@@ -422,6 +426,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [Gradle]: https://gradle.org/
 [gradle-hdvl]: https://github.com/tudortimi/gradle-hdvl
 
+[#381]: https://github.com/svunit/svunit/issues/381
 [#205]: https://github.com/svunit/svunit/issues/205
 [#389]: https://github.com/svunit/svunit/issues/389
 [#383]: https://github.com/svunit/svunit/pull/383
