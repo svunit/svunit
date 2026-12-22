@@ -110,7 +110,7 @@ Tag the recorded merge commit, even if `main` has advanced since the merge.
 2. Create an annotated tag and push it:
 
 ```bash
-git tag -a v<NEW_VERSION> -m "Release v<NEW_VERSION>" <MERGE_COMMIT_SHA>
+git tag -a v<NEW_VERSION> -m "Version v<NEW_VERSION>" <MERGE_COMMIT_SHA>
 git push origin v<NEW_VERSION>
 ```
 
