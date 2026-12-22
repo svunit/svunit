@@ -760,4 +760,4 @@ def test_xezim_receives_svunit_arguments(tmpdir, monkeypatch):
         assert 'runtime-arg' in args
         assert '+SVUNIT_FILTER=dummy_ut.some_test' in args
         assert '+SVUNIT_LIST_TESTS' in args
-        assert '-l\nrun.log' in args
+        assert '--tee\nrun.log' in args
