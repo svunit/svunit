@@ -19,3 +19,8 @@ examples/experimental/multiple_test_classes/src/test/sv/*.sv
 -incdir examples/experimental/test_fixture
 examples/experimental/test_fixture/queue.sv
 examples/experimental/test_fixture/queue_test.sv
+
+
++dvt_init
++dvt_compilation_root+sv_test
+-F .svunit.f
