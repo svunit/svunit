@@ -1,6 +1,6 @@
 ---
 name: release-new-version
-description: 'Release a new version of SVUnit. Use when: cutting a release, bumping the version number, tagging a release, publishing a new version. Covers the full release workflow: pre-release PR, GitHub Web UI steps, and post-release PR.'
+description: 'Release a new version of SVUnit. Use when: cutting a release, bumping the version number, tagging a release, publishing a new version. Covers the full release workflow using git and gh.'
 argument-hint: 'Version number to release, e.g. 3.39.0'
 ---
 
@@ -9,18 +9,18 @@ argument-hint: 'Version number to release, e.g. 3.39.0'
 ## Overview
 
 A release involves the following phases:
-1. **Pre-release PR** (local) — update version numbers and CHANGELOG
-2. **Merge pre-release PR** (web UI) — create and merge the PR
-3. **Create annotated tag** (local) - create annotated tag and push it
-4. **Create the GitHub release** (web UI) — draft and publish the release on GitHub
-5. **Post-release PR** (local) — reset to `Unreleased` state for continued development
-6. **Merge post-release PR** (web UI) — create and merge the PR
+1. **Pre-release PR** — update version numbers and CHANGELOG, then open a PR
+2. **Merge pre-release PR** — merge the PR using `gh`
+3. **Create annotated tag** - create annotated tag and push it
+4. **Create the GitHub release** — publish the release using `gh`
+5. **Post-release PR** — reset to `Unreleased` state and open a PR
+6. **Merge post-release PR** — merge the PR using `gh`
 
 Determine the new version number using [Semantic Versioning](https://semver.org/spec/v2.0.0.html) based on what changed since the last release. Check the current `## [Unreleased]` section in `CHANGELOG.md` to decide: breaking changes → major, new features → minor, bug fixes only → patch.
 
 ---
 
-## Phase 1 — Pre-release PR (local)
+## Phase 1 — Pre-release PR
 
 ### 1.1 Find the previous version
 
@@ -71,53 +71,57 @@ git push -u origin release-version-<NEW_VERSION>
 
 ### 1.6 Open the PR
 
-Open a pull request on GitHub with:
-- **Base branch**: `master`
-- **Head branch**: `release-version-<NEW_VERSION>`
-- **Title**: `Release version <NEW_VERSION>`
+Prepare a PR body from the repository's pull request template, preserving its headings and checklist and recording applicable validation results. Then create the PR:
+
+```bash
+gh pr create --base master --head release-version-<NEW_VERSION> \
+  --title "Release version <NEW_VERSION>" --body-file <PR_BODY_FILE>
+```
 
 ---
 
-## Phase 2 — Merge pre-release PR (web UI)
+## Phase 2 — Merge pre-release PR
 
-On GitHub, merge the pull request created in Phase 1.
-Do not continue until the merge commit is on `master` and the PR is fully merged.
+```bash
+gh pr merge release-version-<NEW_VERSION> --merge
+gh pr view release-version-<NEW_VERSION> --json state,mergeCommit
+```
+
+If required checks or reviews block the merge, wait for them and retry; do not bypass branch protection. Do not continue until the PR is fully merged and its merge commit is on `master`. Record the merge commit SHA for the tag.
 
 ## Phase 3 — Create annotated tag (local)
 
-> Note: this repository requires an *annotated* tag. GitHub's web UI may create a lightweight tag when drafting a release; create and push an annotated tag from your local machine before publishing the release to ensure the tag is annotated.
+> Note: this repository requires an *annotated* tag. Create and push it before publishing the release.
 
-1. Update local `master` to the merge commit and tag `HEAD`.
+1. Update local `master` and verify that it contains the PR's merge commit:
 
 ```bash
-# ensure master is up to date and points at the merge commit
 git checkout master
-git pull
+git pull --ff-only origin master
+git merge-base --is-ancestor <MERGE_COMMIT_SHA> master
 ```
 
-The annotated tag should be created on `master`'s `HEAD` (the merge commit). If you prefer tagging before the PR is merged, create the tag on the release branch tip instead.
+Tag the recorded merge commit, even if `master` has advanced since the merge.
 
 2. Create an annotated tag and push it:
 
 ```bash
-# create an annotated tag pointing at the desired commit (use the commit hash or HEAD)
-git tag -a v<NEW_VERSION> -m "Release v<NEW_VERSION>" <COMMIT>
+git tag -a v<NEW_VERSION> -m "Release v<NEW_VERSION>" <MERGE_COMMIT_SHA>
 git push origin v<NEW_VERSION>
 ```
 
-## Phase 4 — Create the GitHub release (web UI)
+## Phase 4 — Create the GitHub release
 
-1. Go to **Releases** → **Draft a new release**
-2. **Tag**: `v<NEW_VERSION>` — set it to target `master` (the merge commit)
-3. **Release title**: `<NEW_VERSION>`
-4. **Description**: paste the content of the `## [<NEW_VERSION>]` section from `CHANGELOG.md`
-5. Publish the release
+Save the content of the `## [<NEW_VERSION>]` section of `CHANGELOG.md` (excluding the heading) to a release notes file, and verify it contains the intended notes. Publish using the existing annotated tag:
 
-Help the user by printing the content of the release's properties for easy copy-pasting into the release form.
+```bash
+gh release create v<NEW_VERSION> --verify-tag \
+  --title "<NEW_VERSION>" --notes-file <RELEASE_NOTES_FILE>
+```
 
 ---
 
-## Phase 5 — Post-release PR (local)
+## Phase 5 — Post-release PR
 
 ### 5.1 Create the post-release branch
 
@@ -166,11 +170,18 @@ git push -u origin continue-development-after-releasing-version-<NEW_VERSION>
 
 ### 5.5 Open the PR
 
-Open a pull request on GitHub with:
-- **Base branch**: `master`
-- **Head branch**: `continue-development-after-releasing-version-<NEW_VERSION>`
-- **Title**: `Continue development after releasing version <NEW_VERSION>`
+Prepare a PR body from the repository's pull request template, preserving its headings and checklist and recording applicable validation results. Then create the PR:
 
-## Phase 6 — Merge post-release PR (web UI)
+```bash
+gh pr create --base master --head continue-development-after-releasing-version-<NEW_VERSION> \
+  --title "Continue development after releasing version <NEW_VERSION>" --body-file <PR_BODY_FILE>
+```
 
-On GitHub, merge the pull request created in Phase 5.
+## Phase 6 — Merge post-release PR
+
+```bash
+gh pr merge continue-development-after-releasing-version-<NEW_VERSION> --merge
+gh pr view continue-development-after-releasing-version-<NEW_VERSION> --json state,mergeCommit
+```
+
+If required checks or reviews block the merge, wait for them and retry; do not bypass branch protection. Confirm the PR is fully merged before finishing.
