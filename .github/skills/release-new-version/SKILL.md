@@ -16,6 +16,8 @@ A release involves the following phases:
 5. **Post-release PR** — reset to `Unreleased` state and open a PR
 6. **Merge post-release PR** — merge the PR using `gh`
 
+After each phase, summarize the outcome and ask the user for explicit approval before starting the next phase. Stop and wait for their response; do not assume approval. In particular, obtain approval after creating each PR and before merging it. After the final phase, report the outcome.
+
 Determine the new version number using [Semantic Versioning](https://semver.org/spec/v2.0.0.html) based on what changed since the last release. Check the current `## [Unreleased]` section in `CHANGELOG.md` to decide: breaking changes → major, new features → minor, bug fixes only → patch.
 
 ---
@@ -81,6 +83,8 @@ gh pr create --base main --head release-version-<NEW_VERSION> \
 ---
 
 ## Phase 2 — Merge pre-release PR
+
+Only merge after the user explicitly approves proceeding from Phase 1.
 
 ```bash
 gh pr merge release-version-<NEW_VERSION> --merge
@@ -178,6 +182,8 @@ gh pr create --base main --head continue-development-after-releasing-version-<NE
 ```
 
 ## Phase 6 — Merge post-release PR
+
+Only merge after the user explicitly approves proceeding from Phase 5.
 
 ```bash
 gh pr merge continue-development-after-releasing-version-<NEW_VERSION> --merge
