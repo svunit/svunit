@@ -110,13 +110,13 @@ Tag the recorded merge commit, even if `main` has advanced since the merge.
 2. Create an annotated tag and push it:
 
 ```bash
-git tag -a v<NEW_VERSION> -m "Release v<NEW_VERSION>" <MERGE_COMMIT_SHA>
+git tag -a v<NEW_VERSION> -m "Version v<NEW_VERSION>" <MERGE_COMMIT_SHA>
 git push origin v<NEW_VERSION>
 ```
 
 ## Phase 4 — Create the GitHub release
 
-Save the content of the `## [<NEW_VERSION>]` section of `CHANGELOG.md` (excluding the heading) to a release notes file, and verify it contains the intended notes. Publish using the existing annotated tag:
+Save the content of the `## [<NEW_VERSION>]` section of `CHANGELOG.md` (excluding the heading) to a release notes file, and verify it contains the intended notes. Preserve named Markdown links and add their link definitions below the release notes content if they are used. GitHub issue and pull request references such as `(#205)` and `(#383, #384)` do not need explicit link definitions. Publish using the existing annotated tag:
 
 ```bash
 gh release create v<NEW_VERSION> --verify-tag \
