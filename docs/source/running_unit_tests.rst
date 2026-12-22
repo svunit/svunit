@@ -5,7 +5,7 @@ SVUnit unit tests are run using runSVUnit. Usage of runSVUnit is as follows::
 
   Usage:  runSVUnit [-s|--sim <simulator> -l|--log <log> -d|--define <macro> -f|--filelist <file> -U|-uvm -m|-mixedsim <vhdlfile>
                     -r|--r_arg <option> -c|--c_arg <option> -o|--out <dir> -t|--test <test> --filter <filter>]
-    -s|--sim <simulator>     : simulator is either of questa, modelsim, riviera, ius, xcelium, vcs, dsim or xsim
+    -s|--sim <simulator>     : simulator is either of questa, modelsim, riviera, ius, xcelium, vcs, dsim, xsim or xezim
     -l|--log <log>           : simulation log file (default: run.log)
     -d|--define <macro>      : appended to the command line as +define+<macro>
     -f|--filelist <file>     : some verilog file list
@@ -22,7 +22,11 @@ SVUnit unit tests are run using runSVUnit. Usage of runSVUnit is as follows::
 
 Choosing a Simulator
 --------------------
-SVUnit can be run using most commonly used EDA simulators using the '-s' switch. Supported simulators currently include Mentor Graphics Questa, Cadence Incisive, Synopsys VCS and Aldec Riviera PRO.
+SVUnit can be run using most commonly used EDA simulators using the '-s' switch. Supported simulators currently include Mentor Graphics Questa, Cadence Incisive, Synopsys VCS, Aldec Riviera PRO and Xezim.
+
+Xezim runs SVUnit in a single invocation. Its executable must be on ``PATH`` or selected with
+``-s xezim``. UVM runs use Xezim's ``-uvm`` option and require ``XEZIM_UVM_DIR`` to identify the
+UVM library. Mixed-language VHDL simulation is not supported.
 
 
 Logging
