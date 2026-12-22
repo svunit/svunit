@@ -174,9 +174,9 @@ def test_sim_11(datafiles, simulator):
 @all_available_simulators()
 def test_sim_12(datafiles, simulator):
     with datafiles.as_cwd():
-        # TODO Skipping this test for 'dsim' and 'verilator' gives the impression that we have to do something to
+        # TODO Skipping this test for 'dsim', 'verilator' and 'xezim' gives the impression that we have to do something to
         # make it work. We should remove these from the list of simulators we test with VHDL.
-        if simulator in ['dsim', 'verilator']:
+        if simulator in ['dsim', 'verilator', 'xezim']:
             pytest.skip(f"'{simulator}' doesn't support VHDL")
         if simulator == 'vcs':
             print('WARNING: VCS mixed language simulation requires multistage compilation.')

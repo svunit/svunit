@@ -553,6 +553,14 @@ def test_verilator_does_not_accept_mixedsim(tmp_path):
     assert returncode == cmdline_usage_error
 
 
+def test_xezim_does_not_accept_mixedsim(tmp_path):
+    cmdline_usage_error = 4
+    returncode = subprocess.call(
+            ['runSVUnit', '--sim', 'xezim', '--mixedsim', 'dummy'],
+            cwd=tmp_path)
+    assert returncode == cmdline_usage_error
+
+
 def test_non_zero_exit_code_from_executed_command_signals_internal_execution_error(tmpdir, monkeypatch):
     internal_execution_error = 3
 

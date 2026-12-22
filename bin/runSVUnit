@@ -136,13 +136,18 @@ if ($simulator eq "verilator" && defined $vhdlfile) {
     exit CMDLINE_USAGE_ERROR
 }
 
+if ($simulator eq "xezim" && defined $vhdlfile) {
+    print("Argument error: cannot run xezim with VHDL\n");
+    exit CMDLINE_USAGE_ERROR
+}
+
 clean();
 
 my $user_specified_simulator = $simulator;
 
 # Extract simulator from PATH if nothing passed as argument
 if ($simulator eq "") {
-  my @sims = qw(xrun irun qrun vsim vcs dsim verilator xsim);
+  my @sims = qw(xrun irun qrun vsim vcs dsim verilator xsim xezim);
   foreach my $sim (@sims) {
     if (system("which $sim > /dev/null 2>&1") == 0) {
       $simulator = $sim;
