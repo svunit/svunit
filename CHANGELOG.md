@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Make assertion failure locations easier to navigate ([#205](https://github.com/svunit/svunit/issues/205))
-- Add support for the Xezim simulator
+- Add support for the Xezim simulator ([#389](https://github.com/svunit/svunit/issues/389))
 - Add support for running through Gradle (via `gradle-hdvl` plugins) ([#383](https://github.com/svunit/svunit/pull/383), [#384](https://github.com/svunit/svunit/pull/384))
 
 
